@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Notte dell'Arias, 100.000 garantiti · Lucca, 4-13 dicembre</title>
+
+<!-- Questa pagina sta FUORI da Aruba, su GitHub Pages. Esiste per un motivo
+     solo: se ariaspoker.it non risponde, i giocatori hanno comunque il
+     programma completo e il modo di prenotare. Zero JavaScript, zero
+     immagini, zero chiamate a server: si apre anche con mezza tacca di rete
+     e dentro il browser di WhatsApp su iPhone.
+     noindex: non deve finire su Google, altrimenti fa concorrenza al sito
+     vero per le stesse parole. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Programma completo della Notte dell'Arias, 100.000 garantiti, Lucca 4-13 dicembre 2026. Quindici Day 1, primo premio 20.000, Final Day domenica 13.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Notte dell'Arias, 100.000 garantiti">
+<meta property="og:description" content="Lucca, 4-13 dicembre. Quindici Day 1, primo premio 20.000, Final Day domenica 13. Prenota su WhatsApp.">
+<meta name="theme-color" content="#050c14">
+
+<style>
+  :root{
+    --ink-950:#050c14; --ink-900:#0a1b2c; --blue-900:#0e2c48; --blue-800:#123a5e;
+    --blue-700:#1b4c78; --blue-400:#5599c9; --blue-300:#9dc4e3;
+    --cream:#f4f7fb; --cream-2:#dce6f0; --gold:#e6c15a; --gold-soft:#fbe9b8;
+    --wa:#1faa54;
+    --line:rgba(244,247,251,.14); --line-2:rgba(244,247,251,.28);
+    --muted:rgba(244,247,251,.72); --faint:rgba(244,247,251,.5);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ink-950); color:var(--cream);
+    font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:60rem; margin:0 auto; padding:0 1.1rem}
+
+  /* ---------- barra alta ---------- */
+  .top{
+    background:linear-gradient(180deg,var(--blue-900),var(--ink-900));
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{display:flex; align-items:center; gap:.75rem; padding:.7rem 0; flex-wrap:wrap}
+  .marchio{
+    font-weight:800; letter-spacing:.18em; font-size:.95rem; color:var(--gold);
+    text-transform:uppercase; margin:0;
+  }
+  .marchio span{display:block; font-size:.62rem; letter-spacing:.12em; color:var(--faint); font-weight:600}
+  .top-link{
+    margin-left:auto; font-size:.82rem; color:var(--blue-300); text-decoration:none;
+    border:1px solid var(--line-2); border-radius:999px; padding:.3rem .7rem;
+  }
+
+  /* ---------- avviso ---------- */
+  .avviso{
+    background:rgba(230,193,90,.1); border:1px solid rgba(230,193,90,.38);
+    border-radius:14px; padding:.85rem 1rem; margin:1.1rem 0 0;
+    font-size:.93rem; color:var(--gold-soft);
+  }
+  .avviso b{color:var(--gold)}
+
+  /* ---------- testata ---------- */
+  .hero{padding:1.6rem 0 1.9rem; text-align:center}
+  .hero h1{
+    font-size:clamp(1.65rem,7.5vw,3rem); line-height:1.1; margin:.2rem 0 .5rem;
+    letter-spacing:-.01em;
+  }
+  .hero h1 em{display:block; font-style:normal; color:var(--gold); font-size:.62em; margin-top:.35rem}
+  .hero p{margin:.4rem auto 0; max-width:34rem; color:var(--muted); font-size:1.02rem}
+  .numeri{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem;
+    max-width:30rem; margin:1.3rem auto 0;
+  }
+  .numeri div{
+    background:var(--ink-900); border:1px solid var(--line); border-radius:12px; padding:.6rem .3rem;
+  }
+  .numeri b{display:block; font-size:1.18rem; color:var(--gold)}
+  .numeri small{display:block; font-size:.68rem; color:var(--faint); text-transform:uppercase; letter-spacing:.06em; margin-top:.15rem}
+
+  /* ---------- bottoni ---------- */
+  .azioni{display:flex; flex-direction:column; gap:.6rem; max-width:27rem; margin:1.4rem auto 0}
+  .btn{
+    display:block; text-align:center; text-decoration:none; font-weight:700;
+    border-radius:12px; padding:.95rem 1rem; font-size:1.02rem; line-height:1.25;
+  }
+  .btn-wa{background:var(--wa); color:#fff; box-shadow:0 8px 22px rgba(31,170,84,.3)}
+  .btn-wa small{display:block; font-weight:500; font-size:.76rem; opacity:.92; margin-top:.15rem}
+  .btn-2{background:transparent; color:var(--cream); border:1px solid var(--line-2)}
+
+  /* ---------- sezioni ---------- */
+  section{padding:1.9rem 0; border-top:1px solid var(--line)}
+  h2{font-size:1.28rem; margin:0 0 .25rem; letter-spacing:-.01em}
+  h2 + .sot{margin:0 0 1.15rem; color:var(--faint); font-size:.9rem}
+
+  /* ---------- schede dei Day 1 ---------- */
+  .giorni{display:grid; gap:.6rem; grid-template-columns:1fr}
+  @media (min-width:640px){ .giorni{grid-template-columns:1fr 1fr} }
+  @media (min-width:900px){ .giorni{grid-template-columns:1fr 1fr 1fr} }
+  .g{
+    background:var(--ink-900); border:1px solid var(--line); border-radius:14px;
+    padding:.8rem .9rem; display:flex; gap:.75rem; align-items:flex-start;
+  }
+  .g--pre{border-color:rgba(230,193,90,.4); background:linear-gradient(180deg,rgba(230,193,90,.07),var(--ink-900))}
+  .sigla{
+    flex:0 0 2.6rem; height:2.6rem; border-radius:10px; background:var(--blue-800);
+    border:1px solid var(--line-2); display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:1.02rem; color:var(--cream);
+  }
+  .g--pre .sigla{background:var(--gold); color:#2a1f00; border-color:var(--gold)}
+  .g-testo{min-width:0}
+  .g-quando{font-weight:700; font-size:.98rem}
+  .g-ora{color:var(--gold); font-weight:800}
+  .g-righe{margin:.3rem 0 0; font-size:.86rem; color:var(--muted)}
+  .g-righe span{display:block}
+  .tag{
+    display:inline-block; font-size:.66rem; font-weight:800; letter-spacing:.08em;
+    text-transform:uppercase; padding:.12rem .45rem; border-radius:5px; margin-left:.35rem;
+    vertical-align:.1em;
+  }
+  .tag-turbo{background:rgba(85,153,201,.22); color:var(--blue-300)}
+  .tag-hyper{background:rgba(255,77,94,.2); color:#ff8e99}
+  .tag-pre{background:var(--gold); color:#2a1f00}
+
+  /* ---------- liste e note ---------- */
+  ol,ul{margin:0; padding-left:1.25rem}
+  li{margin:.42rem 0}
+  li b{color:var(--gold-soft)}
+  .nota{
+    background:var(--ink-900); border:1px solid var(--line); border-left:3px solid var(--gold);
+    border-radius:0 12px 12px 0; padding:.8rem .95rem; margin:1.1rem 0 0; font-size:.92rem; color:var(--muted);
+  }
+  .nota b{color:var(--cream)}
+  a{color:var(--blue-300)}
+
+  /* ---------- dove siamo ---------- */
+  .dove{display:grid; gap:.9rem; grid-template-columns:1fr}
+  @media (min-width:700px){ .dove{grid-template-columns:1fr 1fr} }
+  .box{background:var(--ink-900); border:1px solid var(--line); border-radius:14px; padding:1rem}
+  .box h3{margin:0 0 .4rem; font-size:1.02rem}
+  .box p{margin:.3rem 0; font-size:.93rem; color:var(--muted)}
+
+  /* ---------- piede ---------- */
+  footer{border-top:1px solid var(--line); padding:1.6rem 0 5.5rem; color:var(--faint); font-size:.84rem}
+  .eta{
+    display:inline-flex; align-items:center; gap:.4rem; font-weight:800; color:#ff8e99;
+    border:1px solid rgba(255,142,153,.4); border-radius:999px; padding:.18rem .6rem; font-size:.78rem;
+  }
+
+  /* ---------- barra fissa in basso, solo telefono ---------- */
+  .fissa{
+    position:fixed; left:0; right:0; bottom:0; z-index:9;
+    background:rgba(5,12,20,.94); border-top:1px solid var(--line);
+    padding:.55rem .8rem calc(.55rem + env(safe-area-inset-bottom));
+    display:flex; gap:.5rem;
+  }
+  .fissa a{flex:1; padding:.72rem .5rem; font-size:.93rem; border-radius:10px}
+  @media (min-width:760px){ .fissa{display:none} footer{padding-bottom:1.6rem} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <p class="marchio">Arias Good Games<span>A.S.D. &middot; Lucca</span></p>
+    <a class="top-link" href="https://www.ariaspoker.it/notte-dellarias.html">ariaspoker.it</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="avviso">
+    <b>Pagina di servizio.</b> Se in questo momento <b>ariaspoker.it</b> non si apre, qui trovi
+    comunque tutto il programma e come prenotare. Questa pagina sta su un server diverso, quindi
+    resta in piedi anche quando il sito principale ha problemi.
+  </div>
+</div>
+
+<div class="wrap hero">
+  <h1>La Notte dell'Arias<em>100.000 garantiti</em></h1>
+  <p>Lucca, da venerdì 4 a domenica 13 dicembre 2026. Quindici Day 1 in sala, Final Day domenica 13.</p>
+
+  <div class="numeri">
+    <div><b>100.000</b><small>garantiti</small></div>
+    <div><b>20.000</b><small>primo premio</small></div>
+    <div><b>15</b><small>Day 1</small></div>
+  </div>
+
+  <div class="azioni">
+    <a class="btn btn-wa" href="https://wa.me/393534376169?text=Ciao%21%20Vorrei%20prenotare%20un%20posto%20alla%20Notte%20dell%27Arias.%20Il%20Day%201%20che%20mi%20interessa%20%C3%A8%3A%20">
+      Prenota il posto su WhatsApp
+      <small>Ti rispondiamo noi e ti teniamo la sedia</small>
+    </a>
+    <a class="btn btn-2" href="tel:+393534376169">Chiama la sala: 353 437 6169</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Il programma, tutti i quindici Day 1</h2>
+    <p class="sot">Il prezzo grande è quello del primo livello (vale anche per il re-entry). Dopo il primo livello si entra al buy-in pieno.</p>
+
+    <div class="giorni">
+
+      <div class="g"><div class="sigla">A</div><div class="g-testo">
+        <div class="g-quando">venerdì 4 dicembre, <span class="g-ora">20:00</span></div>
+        <p class="g-righe"><span>80 nel primo livello, poi 100</span><span>livelli da 25 minuti</span><span>chip leader 1.000 / 600 / 400</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">B</div><div class="g-testo">
+        <div class="g-quando">sabato 5 dicembre, <span class="g-ora">16:00</span></div>
+        <p class="g-righe"><span>90 nel primo livello, poi 120</span><span>livelli da 25 minuti</span><span>chip leader 300 / 175 / 100</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">C</div><div class="g-testo">
+        <div class="g-quando">sabato 5 dicembre, <span class="g-ora">20:00</span><span class="tag tag-turbo">turbo</span></div>
+        <p class="g-righe"><span>90 nel primo livello, poi 120</span><span>livelli da 18 minuti</span><span>chip leader 300 / 175 / 100</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">D</div><div class="g-testo">
+        <div class="g-quando">domenica 6 dicembre, <span class="g-ora">16:00</span></div>
+        <p class="g-righe"><span>100 nel primo livello, poi 120</span><span>livelli da 25 minuti</span><span>chip leader 300 / 175 / 100</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">E</div><div class="g-testo">
+        <div class="g-quando">domenica 6 dicembre, <span class="g-ora">20:00</span><span class="tag tag-turbo">turbo</span></div>
+        <p class="g-righe"><span>100 nel primo livello, poi 120</span><span>livelli da 18 minuti</span><span>chip leader 300 / 175 / 100</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">F</div><div class="g-testo">
+        <div class="g-quando">lunedì 7 dicembre, <span class="g-ora">20:00</span></div>
+        <p class="g-righe"><span>120 nel primo livello, poi 140</span><span>livelli da 25 minuti</span><span>chip leader 500 / 300 / 200</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">G</div><div class="g-testo">
+        <div class="g-quando">martedì 8 dicembre, <span class="g-ora">16:00</span></div>
+        <p class="g-righe"><span>120 nel primo livello, poi 140</span><span>livelli da 25 minuti</span><span>chip leader 300 / 175 / 100</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">H</div><div class="g-testo">
+        <div class="g-quando">martedì 8 dicembre, <span class="g-ora">20:00</span><span class="tag tag-turbo">turbo</span></div>
+        <p class="g-righe"><span>120 nel primo livello, poi 140</span><span>livelli da 18 minuti</span><span>chip leader 300 / 175 / 100</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">I</div><div class="g-testo">
+        <div class="g-quando">mercoledì 9 dicembre, <span class="g-ora">20:00</span><span class="tag tag-turbo">turbo</span></div>
+        <p class="g-righe"><span>120 nel primo livello, poi 140</span><span>livelli da 18 minuti</span><span>chip leader 1.000 / 500 / 300</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">L</div><div class="g-testo">
+        <div class="g-quando">giovedì 10 dicembre, <span class="g-ora">20:00</span><span class="tag tag-turbo">turbo</span></div>
+        <p class="g-righe"><span>130 nel primo livello, poi 150</span><span>livelli da 18 minuti</span><span>chip leader 1.000 / 500 / 300</span></p>
+      </div></div>
+
+      <div class="g g--pre"><div class="sigla">M</div><div class="g-testo">
+        <div class="g-quando">venerdì 11 dicembre, <span class="g-ora">16:00</span><span class="tag tag-turbo">turbo</span><span class="tag tag-pre">prevendita 120</span></div>
+        <p class="g-righe"><span>130 nel primo livello, poi 150</span><span>livelli da 18 minuti</span><span>chip leader 1.000 / 500 / 300</span></p>
+      </div></div>
+
+      <div class="g g--pre"><div class="sigla">N</div><div class="g-testo">
+        <div class="g-quando">venerdì 11 dicembre, <span class="g-ora">20:00</span><span class="tag tag-pre">prevendita 120</span></div>
+        <p class="g-righe"><span>130 nel primo livello, poi 150</span><span>livelli da 25 minuti</span><span>chip leader 300 / 175 / 100</span></p>
+      </div></div>
+
+      <div class="g g--pre"><div class="sigla">O</div><div class="g-testo">
+        <div class="g-quando">sabato 12 dicembre, <span class="g-ora">16:00</span><span class="tag tag-turbo">turbo</span><span class="tag tag-pre">prevendita 140</span></div>
+        <p class="g-righe"><span>150 nel primo livello, poi 180</span><span>livelli da 18 minuti</span><span>chip leader 300 / 175 / 100</span></p>
+      </div></div>
+
+      <div class="g g--pre"><div class="sigla">P</div><div class="g-testo">
+        <div class="g-quando">sabato 12 dicembre, <span class="g-ora">20:00</span><span class="tag tag-pre">prevendita 140</span></div>
+        <p class="g-righe"><span>150 nel primo livello, poi 180</span><span>livelli da 25 minuti</span><span>chip leader 500 / 300 / 200</span></p>
+      </div></div>
+
+      <div class="g"><div class="sigla">HY</div><div class="g-testo">
+        <div class="g-quando">domenica 13 dicembre, <span class="g-ora">10:00</span><span class="tag tag-hyper">hyper</span></div>
+        <p class="g-righe"><span>150 nel primo livello, poi 180</span><span>livelli da 15 minuti</span><span>chip leader 500 / 300 / 200</span></p>
+      </div></div>
+
+    </div>
+
+    <div class="nota">
+      <b>I quattro in oro si pagano in prevendita.</b> Venerdì 11 e sabato 12 i posti si prendono
+      prima, con bonifico, al prezzo scritto nel riquadro: 120 euro per i due di venerdì, 140 per i
+      due di sabato, invece dei prezzi di sala. La prevendita online chiude <b>giovedì 10 dicembre
+      alle 20:00</b>: dopo, anche quei quattro Day 1 si prenotano come gli altri e si paga in sala.
+      Per la prevendita scrivici su WhatsApp e ti diamo i dati del bonifico.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Come si prenota, in tre passi</h2>
+    <p class="sot">Il sito fa la stessa cosa da solo. Quando il sito non c'è, facciamo noi a mano: cambia niente per te.</p>
+    <ol>
+      <li><b>Scrivici su WhatsApp</b> al 353 437 6169 e dicci quale Day 1 vuoi: la lettera e il giorno bastano.</li>
+      <li><b>Ti confermiamo la sedia</b> e, se è uno dei quattro in prevendita, ti mandiamo i dati per il bonifico.</li>
+      <li><b>Arrivi in sala</b> mezz'ora prima dell'orario di inizio e ti sistemiamo al tavolo. Il posto resta tuo.</li>
+    </ol>
+    <div class="nota">
+      <b>Non hai prenotato?</b> Vieni comunque. Il posto prenotato è una garanzia, non un obbligo:
+      finché ci sono sedie libere si entra anche all'ultimo momento.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Dove siamo e dove dormire</h2>
+    <p class="sot">La sala è a Lucca, fuori dalle mura, con parcheggio davanti.</p>
+    <div class="dove">
+      <div class="box">
+        <h3>La sala</h3>
+        <p>Arias Good Games A.S.D.<br>Via delle Ville Prima 987, Lucca</p>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+delle+Ville+Prima+987+Lucca">Apri la strada su Google Maps</a></p>
+        <p>Si gioca sei sere a settimana, dal lunedì al sabato.</p>
+      </div>
+      <div class="box">
+        <h3>L'hotel convenzionato</h3>
+        <p>Abbiamo una tariffa riservata ai giocatori in un quattro stelle a un quarto d'ora dalla
+           sala, colazione e parcheggio inclusi.</p>
+        <p>Il prezzo non lo possiamo scrivere su una pagina pubblica: è una condizione dell'accordo
+           con l'hotel. <a href="https://wa.me/393534376169?text=Ciao%21%20Vengo%20alla%20Notte%20dell%27Arias%3A%20mi%20mandate%20la%20tariffa%20della%20convenzione%20con%20l%27hotel%3F">Chiedicelo su WhatsApp</a>
+           e te lo diciamo subito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><span class="eta">18+</span></p>
+    <p>Arias Good Games A.S.D. &middot; Via delle Ville Prima 987, Lucca &middot; WhatsApp 353 437 6169</p>
+    <p>Il gioco è riservato ai maggiorenni e può causare dipendenza patologica. Gioca con
+       responsabilità e solo con quello che puoi permetterti di perdere.</p>
+    <p>Pagina di servizio di <a href="https://www.ariaspoker.it/notte-dellarias.html">ariaspoker.it</a>,
+       tenuta su un server separato per i momenti in cui il sito principale non risponde.</p>
+  </div>
+</footer>
+
+<nav class="fissa">
+  <a class="btn btn-wa" href="https://wa.me/393534376169?text=Ciao%21%20Vorrei%20prenotare%20un%20posto%20alla%20Notte%20dell%27Arias.%20Il%20Day%201%20che%20mi%20interessa%20%C3%A8%3A%20">Prenota su WhatsApp</a>
+  <a class="btn btn-2" href="tel:+393534376169">Chiama</a>
+</nav>
+
+</body>
+</html>

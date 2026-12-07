@@ -1,0 +1,91 @@
+name: Controllo del sito ariaspoker.it
+
+# Ogni 10 minuti controlla che ariaspoker.it risponda.
+# Gira sui computer di GitHub, non sulla linea di casa: vede il sito come lo
+# vede un giocatore qualsiasi, e funziona anche quando la connessione di casa
+# non arriva ad Aruba.
+# Se il sito cade apre una segnalazione (GitHub manda l'email al proprietario).
+# Quando torna su, commenta e la chiude da sola.
+# I repository pubblici non consumano minuti a pagamento: e' gratis.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  controlla:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prova il sito tre volte
+        id: prova
+        run: |
+          set +e
+          PAGINE="https://www.ariaspoker.it/index.html https://www.ariaspoker.it/notte-dellarias.html"
+          VIVO=0
+          : > dettaglio.txt
+          for tentativo in 1 2 3; do
+            OK=1
+            for u in $PAGINE; do
+              CODICE=$(curl -s -m 25 -o /dev/null -w "%{http_code}" "$u")
+              echo "tentativo $tentativo: $u -> $CODICE" >> dettaglio.txt
+              if [ "$CODICE" != "200" ]; then OK=0; fi
+            done
+            if [ "$OK" = "1" ]; then VIVO=1; break; fi
+            sleep 15
+          done
+          echo "vivo=$VIVO" >> "$GITHUB_OUTPUT"
+          echo "Esito: vivo=$VIVO"
+          cat dettaglio.txt
+
+      - name: Apri o chiudi la segnalazione
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VIVO: ${{ steps.prova.outputs.vivo }}
+        run: |
+          set -e
+          TITOLO="Il sito ariaspoker.it non risponde"
+          ADESSO=$(TZ=Europe/Rome date '+%d/%m/%Y alle %H:%M')
+          APERTA=$(gh issue list --state open --json number,title \
+                   --jq "[.[] | select(.title == \"$TITOLO\")][0].number // empty")
+
+          if [ "$VIVO" = "0" ]; then
+            if [ -n "$APERTA" ]; then
+              echo "Segnalazione gia' aperta (#$APERTA), non ne apro un'altra."
+              exit 0
+            fi
+            {
+              echo "Il controllo automatico non e' riuscito a caricare il sito."
+              echo
+              echo "**Primo fallimento:** $ADESSO (ora italiana)"
+              echo
+              echo "Cosa fare:"
+              echo
+              echo "1. Prova ad aprire https://www.ariaspoker.it dal telefono con i dati mobili."
+              echo "2. Se non si apre, manda ai giocatori la pagina di emergenza:"
+              echo "   https://n0st0li.github.io/arias-emergenza/"
+              echo "3. Chiama l'assistenza Aruba allo 0575 0505."
+              echo
+              echo "Questa segnalazione si chiude da sola quando il sito torna a rispondere."
+              echo
+              echo "Dettaglio tecnico:"
+              echo
+              echo '```'
+              cat dettaglio.txt
+              echo '```'
+            } > corpo.md
+            gh issue create --title "$TITOLO" --body-file corpo.md
+            echo "Segnalazione aperta."
+          else
+            if [ -n "$APERTA" ]; then
+              gh issue comment "$APERTA" --body "Il sito risponde di nuovo: $ADESSO (ora italiana). Chiudo la segnalazione."
+              gh issue close "$APERTA"
+              echo "Segnalazione #$APERTA chiusa."
+            else
+              echo "Tutto regolare."
+            fi
+          fi
