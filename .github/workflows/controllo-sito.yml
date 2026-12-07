@@ -1,17 +1,25 @@
-name: Controllo del sito ariaspoker.it
+name: Controllo del sito
 
 # Ogni 10 minuti controlla che ariaspoker.it risponda.
 # Gira sui computer di GitHub, non sulla linea di casa: vede il sito come lo
 # vede un giocatore qualsiasi, e funziona anche quando la connessione di casa
-# non arriva ad Aruba.
-# Se il sito cade apre una segnalazione (GitHub manda l'email al proprietario).
-# Quando torna su, commenta e la chiude da sola.
-# I repository pubblici non consumano minuti a pagamento: e' gratis.
+# non arriva ad Aruba (successo il 7 dicembre 2026).
+# Se il sito cade apre una segnalazione in questo repository e GitHub manda
+# l'email ad Andrea. Quando torna su, commenta e la chiude da sola.
+#
+# Sta qui, e non nel repository del sito, per due motivi: i repository
+# pubblici non consumano minuti di automazione, quindi il controllo e' gratis
+# e puo' girare ogni 10 minuti; e cosi' non toglie minuti ai deploy del sito.
 
 on:
   schedule:
     - cron: '*/10 * * * *'
   workflow_dispatch:
+    inputs:
+      prova_allarme:
+        description: "Prova dell'allarme: fingi che il sito sia giu' e apri la segnalazione"
+        type: boolean
+        default: false
 
 permissions:
   issues: write
@@ -38,6 +46,10 @@ jobs:
             if [ "$OK" = "1" ]; then VIVO=1; break; fi
             sleep 15
           done
+          if [ "${{ inputs.prova_allarme }}" = "true" ]; then
+            VIVO=0
+            echo "PROVA DELL'ALLARME: il sito sta benissimo, sto fingendo che sia giu'." >> dettaglio.txt
+          fi
           echo "vivo=$VIVO" >> "$GITHUB_OUTPUT"
           echo "Esito: vivo=$VIVO"
           cat dettaglio.txt
@@ -45,6 +57,9 @@ jobs:
       - name: Apri o chiudi la segnalazione
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Serve perche' questo controllo non scarica il codice: senza, gh non
+          # sa su quale progetto aprire la segnalazione.
+          GH_REPO: ${{ github.repository }}
           VIVO: ${{ steps.prova.outputs.vivo }}
         run: |
           set -e
@@ -66,7 +81,7 @@ jobs:
               echo "Cosa fare:"
               echo
               echo "1. Prova ad aprire https://www.ariaspoker.it dal telefono con i dati mobili."
-              echo "2. Se non si apre, manda ai giocatori la pagina di emergenza:"
+              echo "2. Se non si apre, manda ai giocatori questo link, su WhatsApp e su Instagram:"
               echo "   https://n0st0li.github.io/arias-emergenza/"
               echo "3. Chiama l'assistenza Aruba allo 0575 0505."
               echo
